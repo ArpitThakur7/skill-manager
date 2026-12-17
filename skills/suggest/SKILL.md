@@ -68,7 +68,7 @@ To install a picked skill:
 1. If the user's CLAUDE.md (global or project) says where skills go and how to install them, follow that exactly and skip to step 6.
 2. Download it to a temporary folder. For a large repo, sparse-checkout only the skill folder: `git clone --depth 1 --filter=blob:none --sparse <url> "<tmp>"`, then `git -C "<tmp>" sparse-checkout set <path/to/skill>`.
 3. Read the SKILL.md and every script in the skill folder. Tell the user in plain words what the scripts do and anything risky (network calls, writes outside the project, installs). Stop if something looks wrong.
-4. If it needs plugin agents, hooks or `${CLAUDE_PLUGIN_ROOT}`, it is a plugin, not a loose skill: give the user its `/plugin marketplace add` and `/plugin install` lines instead of copying files.
+4. If it needs plugin agents, hooks or the plugin root variable (CLAUDE_PLUGIN_ROOT), it is a plugin, not a loose skill: give the user its `/plugin marketplace add` and `/plugin install` lines instead of copying files.
 5. Otherwise copy the skill folder (the one holding SKILL.md) to `~/.claude/skills/<skill-name>`; refuse if that folder already exists, and say so.
 6. Add the skill to this project's `## Skills for this project` section (with the user's OK, as in step 4).
 7. Tell the user to start a new session so Claude Code loads it.
