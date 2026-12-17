@@ -16,7 +16,7 @@ Once you have a few dozen skills installed, Claude Code gets worse at choosing b
 
 ## What you get
 
-**The `/skill-manager:skill-manager` command**
+**The `/skill-manager:suggest` command**
 
 1. Reads the project: `package.json`, `requirements.txt`, framework configs, the README.
 2. Lists every skill you have: personal skills, skills from enabled plugins, and the project's own.
@@ -31,7 +31,8 @@ A side pane that opens with each session:
 ```
  (orb)  Skill manager
         my-shop
-        81 installed · 36 yours · 45 plugins
+        95 skills · 36 yours · 45 plugins · 14 built-in
+        12 don't fit in Claude's skill list
 
  This project
  ● gsap-scrolltrigger  any scroll-linked animation
@@ -44,6 +45,7 @@ A side pane that opens with each session:
  [Suggest skills]  [Find online]  [Refresh]
 ```
 
+- The counts come from Claude Code's own skill listing, so built-in and organisation skills are counted too. The violet line shows how many skills don't fit in the list Claude reads, which is the problem this tool exists to work around.
 - ● means that project skill has been used this session, ○ means not yet.
 - "Used this session" lists every skill that loaded, whether you typed it or Claude picked it.
 - Buttons have hotkeys while the pane has focus: `s` suggest, `f` find online, `r` refresh.
@@ -61,8 +63,8 @@ In Claude Code:
 Then start a new session. The Skills pane opens on its own. Run the command in any project:
 
 ```
-/skill-manager:skill-manager
-/skill-manager:skill-manager adding a checkout page
+/skill-manager:suggest
+/skill-manager:suggest adding a checkout page
 ```
 
 Text after the command tells it what you're about to work on, and that counts most when it picks skills.
@@ -84,8 +86,8 @@ Text after the command tells it what you're about to work on, and that counts mo
 ## How it works
 
 ```
-skills/skill-manager/SKILL.md        the steps Claude follows
-skills/skill-manager/list-skills.mjs prints "name [source] - description" for every skill
+skills/suggest/SKILL.md              the steps Claude follows
+skills/suggest/list-skills.mjs       prints "name [source] - description" for every skill
 hooks/register.tsx                   the Skills pane (a Claude Code mod)
 hooks/parse.ts                       reads the CLAUDE.md section and the skill list
 assets/orb.png                       the pane's header art
@@ -93,13 +95,13 @@ assets/orb.png                       the pane's header art
 
 `list-skills.mjs` reads `~/.claude/skills`, the enabled plugins from `~/.claude/settings.json` and `~/.claude/plugins/installed_plugins.json`, and the project's `.claude/skills`. It respects `CLAUDE_CONFIG_DIR`. Plugin skills are read from each plugin's `skills/` and `commands/` folders.
 
-The pane keeps two values per session: the project's skills and counts, and the skills used so far. It doesn't call the network.
+The pane takes its counts from Claude Code (`$.session.usage({ breakdown: 'summary' })`, worked out locally with no request sent) and falls back to `list-skills.mjs` where that isn't available. It keeps two values per session: the project's skills and counts, and the skills used so far. It doesn't call the network.
 
 ## Development
 
 ```
-node --test skills/skill-manager/list-skills.test.mjs   # the skill list parser
-claude plugin test .                                     # the pane's parsers
+node --test skills/suggest/list-skills.test.mjs   # the skill list parser
+claude plugin test .                               # the pane's parsers
 claude plugin validate .
 ```
 

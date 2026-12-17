@@ -1,5 +1,5 @@
 ---
-name: skill-manager
+name: suggest
 description: Suggest which installed skills fit the current project, record the chosen ones in the project's CLAUDE.md, and on request find missing skills online (skills.sh, GitHub) and install the one the user picks.
 disable-model-invocation: true
 argument-hint: "[optional: what you're about to work on]"

@@ -1,11 +1,20 @@
 {
   "name": "skill-manager",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Suggests the right installed skills for each project, saves them to its CLAUDE.md, finds missing skills online, and shows it all in a pixel-art side pane.",
-  "author": { "name": "ArpitThakur7", "url": "https://github.com/ArpitThakur7" },
+  "author": {
+    "name": "ArpitThakur7",
+    "url": "https://github.com/ArpitThakur7"
+  },
   "homepage": "https://github.com/ArpitThakur7/skill-manager",
   "repository": "https://github.com/ArpitThakur7/skill-manager",
   "license": "MIT",
-  "keywords": ["skills", "skill-manager", "dashboard", "claude-code", "mod"],
+  "keywords": [
+    "skills",
+    "skill-manager",
+    "dashboard",
+    "claude-code",
+    "mod"
+  ],
   "types": "./types/index.d.ts"
 }
