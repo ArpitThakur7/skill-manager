@@ -1,6 +1,6 @@
 {
   "name": "skill-manager",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Suggests the right installed skills for each project, saves them to its CLAUDE.md, finds missing skills online, and shows it all in a pixel-art side pane.",
   "author": {
     "name": "ArpitThakur7",

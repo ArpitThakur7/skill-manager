@@ -31,24 +31,24 @@ A side pane that opens with each session:
 ```
  (orb)  Skill manager
         my-shop
-        95 skills · 36 yours · 45 plugins · 14 built-in
-        12 don't fit in Claude's skill list
 
- This project
+ 95 skills · 36 yours · 45 plugins · 14 built-in
+ 12 don't fit in Claude's list
+
+ THIS PROJECT
  ● gsap-scrolltrigger  any scroll-linked animation
- ○ lenis               smooth scroll setup
- ○ react-bits          animated UI components
+ ○ lenis  smooth scroll setup
+ ○ react-bits  animated UI components
 
- Used this session
- brainstorming · frontend-design
+ USED THIS SESSION
+ gsap-scrolltrigger · brainstorming · frontend-design
 
- [Suggest skills]  [Find online]  [Refresh]
+ [Suggest]  [Find online]  [Refresh]
 ```
 
 - The counts come from Claude Code's own skill listing, so built-in and organisation skills are counted too. The violet line shows how many skills don't fit in the list Claude reads, which is the problem this tool exists to work around.
 - ● means that project skill has been used this session, ○ means not yet.
 - "Used this session" lists every skill that loaded, whether you typed it or Claude picked it.
-- Buttons have hotkeys while the pane has focus: `s` suggest, `f` find online, `r` refresh.
 - The pane redraws by itself when `CLAUDE.md` changes. If you close it, type `/skill-dashboard` to get it back.
 
 ## Install

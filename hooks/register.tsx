@@ -83,57 +83,55 @@ export const register: Register = on => {
     const run = (args: string) => void runSkill($, args).catch(() => undefined)
 
     const picked = now?.skills ?? []
-    const others = usedNow.filter(s => !picked.some(p => p.name === s))
+    // Plugin skills load as "plugin:name"; the pane shows and matches the bare name.
+    const short = (name: string) => name.split(':').pop() ?? name
+    const usedShort = usedNow.map(short)
+    const c = now?.counts
+    const hidden = c?.listed !== undefined ? c.total - c.listed : 0
 
     return (
       <Box flexDirection="column" gap={1}>
         <Box flexDirection="row" gap={1} alignItems="center">
-          {png && <Image source={{ png }} columns={8} rows={4} alt=" " />}
-          <Box flexDirection="column">
-            <Text weight="bold" color={VIOLET}>Skill manager</Text>
-            <Text dimColor>{now?.project || 'no project'}</Text>
-            {now && (
-              <Text dimColor size="footnote">
-                {now.counts.total} skills · {now.counts.user} yours · {now.counts.plugin} plugins
-                {now.counts.builtin > 0 ? ` · ${now.counts.builtin} built-in` : ''}
-              </Text>
-            )}
-            {now?.counts.listed !== undefined && now.counts.listed < now.counts.total && (
-              <Text size="footnote" color={VIOLET}>
-                {now.counts.total - now.counts.listed} don't fit in Claude's skill list
-              </Text>
-            )}
+          {png && <Image source={{ png }} columns={6} rows={3} alt=" " />}
+          <Box flexDirection="column" flexShrink={1}>
+            <Text weight="bold" color={VIOLET} wrap="truncate-end">Skill manager</Text>
+            <Text dimColor wrap="truncate-end">{now?.project || 'No project'}</Text>
           </Box>
         </Box>
 
+        {c && (
+          <Box flexDirection="column">
+            <Text wrap="truncate-end">
+              {c.total} skills <Text dimColor>· {c.user} yours · {c.plugin} plugins{c.builtin > 0 ? ` · ${c.builtin} built-in` : ''}</Text>
+            </Text>
+            {hidden > 0 && <Text color={VIOLET} wrap="truncate-end">{hidden} don't fit in Claude's list</Text>}
+          </Box>
+        )}
+
         <Box flexDirection="column">
-          <Text weight="semibold">This project</Text>
+          <Text dimColor size="footnote" weight="semibold">THIS PROJECT</Text>
           {now === null && <Text dimColor>Loading…</Text>}
-          {now !== null && picked.length === 0 && (
-            <Text dimColor>No skills picked yet. Press Suggest skills.</Text>
-          )}
+          {now !== null && picked.length === 0 && <Text dimColor>None picked yet</Text>}
           {picked.map(s => {
-            const isUsed = usedNow.includes(s.name)
+            const isUsed = usedShort.includes(short(s.name))
             return (
-              <Text>
+              <Text wrap="truncate-end">
                 <Text color={isUsed ? VIOLET : undefined}>{isUsed ? '●' : '○'} {s.name}</Text>
-                <Text dimColor> {s.use}</Text>
+                <Text dimColor>  {s.use}</Text>
               </Text>
             )
           })}
         </Box>
 
         <Box flexDirection="column">
-          <Text weight="semibold">Used this session</Text>
-          {usedNow.length === 0 && <Text dimColor>None yet.</Text>}
-          {others.length > 0 && <Text dimColor>{others.join(' · ')}</Text>}
-          {usedNow.length > 0 && others.length === 0 && <Text dimColor>Only this project's skills.</Text>}
+          <Text dimColor size="footnote" weight="semibold">USED THIS SESSION</Text>
+          <Text dimColor>{usedShort.length > 0 ? usedShort.join(' · ') : 'None yet'}</Text>
         </Box>
 
-        <Box flexDirection="row" gap={1} flexWrap="wrap">
-          <Button key="suggest" label="Suggest skills" variant="primary" hotkey="s" onPress={() => run('')} />
-          <Button key="online" label="Find online" hotkey="f" onPress={() => run('then search online for skills this project is missing')} />
-          <Button key="refresh" label="Refresh" hotkey="r" onPress={() => void refresh($)} />
+        <Box flexDirection="row" gap={1}>
+          <Button key="suggest" label="Suggest" variant="primary" onPress={() => run('')} />
+          <Button key="online" label="Find online" onPress={() => run('then search online for skills this project is missing')} />
+          <Button key="refresh" label="Refresh" onPress={() => void refresh($)} />
         </Box>
       </Box>
     )
