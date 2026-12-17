@@ -1,0 +1,16 @@
+{
+  "name": "skill-manager",
+  "owner": {
+    "name": "ArpitThakur7"
+  },
+  "metadata": {
+    "description": "skill-manager: per-project skill suggestions and a skills side pane for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "skill-manager",
+      "source": "./",
+      "description": "Suggests the right installed skills for each project, finds missing ones online, and shows them in a side pane."
+    }
+  ]
+}
